@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Personal Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Personal Planner</h1>
+            <div class="date-display" id="date-display"></div>
+            <div class="view-selector">
+                <button class="view-btn active" data-view="day">Active Tasks</button>
+                <button class="view-btn" data-view="week">Weekly Plan</button>
+                <button class="view-btn" data-view="month">Monthly Plan</button>
+                <button class="view-btn" data-view="year">Yearly Plan</button>
+                <button class="view-btn" data-view="completed">Completed Tasks</button>
+            </div>
+        </header>
+        
+        <div class="input-section">
+            <div class="task-input-row">
+                <input type="text" id="task-input" placeholder="Add a new task...">
+                <button id="add-btn">Add Task</button>
+            </div>
+            <div class="datetime-input">
+                <div class="date-input">
+                    <label for="task-date">Date:</label>
+                    <input type="date" id="task-date">
+                </div>
+                <div class="time-input">
+                    <label>Time Range:</label>
+                    <div class="time-input-row">
+                        <input type="time" id="start-time" placeholder="Start time">
+                        <input type="time" id="end-time" placeholder="End time">
+                    </div>
+                </div>
+                <div class="category-input">
+                    <label for="task-category">Category:</label>
+                    <select id="task-category">
+                        <option value="day">Daily</option>
+                        <option value="week">Weekly</option>
+                        <option value="month">Monthly</option>
+                        <option value="year">Yearly</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tasks-section">
+            <div class="view-section active" id="day-section">
+                <h2 class="section-title">Active Tasks (Today)</h2>
+                <ul class="task-list" id="task-list">
+                    <!-- Active tasks will be added here dynamically -->
+                </ul>
+            </div>
+            
+            <div class="view-section" id="week-section">
+                <h2 class="section-title">Weekly Plan</h2>
+                <ul class="task-list" id="weekly-list">
+                    <!-- Weekly tasks will be added here dynamically -->
+                </ul>
+            </div>
+            
+            <div class="view-section" id="month-section">
+                <h2 class="section-title">Monthly Plan</h2>
+                <ul class="task-list" id="monthly-list">
+                    <!-- Monthly tasks will be added here dynamically -->
+                </ul>
+            </div>
+            
+            <div class="view-section" id="year-section">
+                <h2 class="section-title">Yearly Plan</h2>
+                <ul class="task-list" id="yearly-list">
+                    <!-- Yearly tasks will be added here dynamically -->
+                </ul>
+            </div>
+            
+            <div class="view-section" id="completed-section">
+                <h2 class="section-title">Completed Tasks</h2>
+                <ul class="task-list" id="completed-list">
+                    <!-- Completed tasks will be added here dynamically -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="notification-modal" id="notification-modal">
+        <div class="notification-content">
+            <h2>Upcoming Tasks</h2>
+            <p>You have <span id="due-count">0</span> tasks scheduled for today:</p>
+            <div class="notification-tasks" id="notification-tasks">
+                <!-- Due tasks will be listed here -->
+            </div>
+            <div class="notification-actions">
+                <button class="notification-btn" id="dismiss-btn">Dismiss</button>
+                <button class="notification-btn" id="view-tasks-btn">View Tasks</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
